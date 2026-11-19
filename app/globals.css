@@ -178,3 +178,41 @@
     display: none;
   }
 }
+
+/* ============================================================
+   🎄 SLIDER TIPO FLYER (portada) — línea gráfica APIC + toque navideño sutil
+   ============================================================ */
+.flyer-kenburns {
+  animation: flyer-kenburns 12s ease-out both;
+}
+.flyer-snow {
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 140px 90px, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(2px 2px at 260px 200px, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 330px 40px, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 380px 320px;
+  animation: flyer-snow 18s linear infinite;
+  opacity: 0.35;
+}
+@keyframes flyer-snow {
+  from { background-position: 0 -320px; }
+  to { background-position: 50px 320px; }
+}
+@keyframes flyer-kenburns {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+@keyframes flyer-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.flyer-rise { animation: flyer-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.flyer-rise-1 { animation-delay: 0.1s; }
+.flyer-rise-2 { animation-delay: 0.2s; }
+.flyer-rise-3 { animation-delay: 0.3s; }
+.flyer-rise-4 { animation-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .flyer-kenburns, .flyer-snow, .flyer-rise { animation: none; }
+}

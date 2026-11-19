@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, MessageCircle, Mail, Phone, Menu, Shield, Truck, ShoppingCart, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MessageCircle, Mail, Phone, Menu, Shield, Truck, ShoppingCart, X, Snowflake } from 'lucide-react'
 import { WEBSITE_CONFIG, THEME_CONFIG } from '@/app/config'
 import { useCart } from '@/app/hooks/useCart'
 import { extraerBadgeCombo, separarPrecio, obtenerPrecioNumerico, obtenerSpecsPreview, calcularDescuentoPorcentaje } from '@/app/lib/catalogCardHelpers'
@@ -63,7 +63,7 @@ export default function Page() {
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % temporadas_carrusel.length)
-    }, 5000)
+    }, 7000)
     return () => clearInterval(interval)
   }, [isHeroVisible, temporadas_carrusel.length])
 
@@ -373,31 +373,122 @@ export default function Page() {
             className="flex w-full h-full min-h-[85vh] sm:min-h-screen transition-transform duration-700 ease-in-out"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           >
-            {temporadas_carrusel.map((slide) => (
-              <div
-                key={slide.evento_id}
-                className="relative w-full min-h-[85vh] sm:min-h-screen flex-shrink-0 flex items-center justify-center overflow-hidden bg-cover bg-center py-20 sm:py-24"
-                style={{
-                  backgroundImage: slide.imagen_url
-                    ? `url(${slide.imagen_url})`
-                    : slide.imagen_carrusel || 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
-                }}
-              >
-                {/* Overlay oscuro: asegura contraste del texto blanco tanto sobre una foto como sobre el degradado */}
-                <div className="absolute inset-0 bg-black/40"></div>
-                <div className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(circle at 30% 20%, ${THEME_CONFIG.color_primario}, transparent 55%)` }}></div>
-                <div className="relative z-10 text-center text-white px-4 max-w-4xl">
-                  <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 text-balance">{slide.titulo_carrusel}</h1>
-                  <p className="text-base sm:text-lg lg:text-2xl mb-6 sm:mb-8 text-gray-300">{slide.subtitulo_carrusel}</p>
-                  <button                    
-                    onClick={() => router.push('/combos/all')}
-                    className="bg-[var(--color-primario)] text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-[var(--color-hover)] transition-all duration-300 hover:scale-105 cursor-pointer"
+            {temporadas_carrusel.map((slide, index) => {
+              const activo = index === currentSlide
+              // 🎄 Diapositiva tipo FLYER (cuando tiene 'etiqueta' en config.ts)
+              if (slide.etiqueta) {
+                const familias = (slide.familias || [])
+                  .map((id) => secciones_catalogo.find((s) => s.id_seccion === id))
+                  .filter(Boolean) as typeof secciones_catalogo
+                const precios = familias.flatMap((f) => f.productos.map((p: any) => obtenerPrecioNumerico(p)))
+                const desde = precios.length ? Math.min(...precios) : Infinity
+                const mensajeWsp = encodeURIComponent(`Hola APIC, quiero cotizar para Navidad: ${familias.map((f) => f.titulo_seccion).join(', ')}`)
+                return (
+                  <div
+                    key={slide.evento_id}
+                    className="relative w-full min-h-[88vh] sm:min-h-screen flex-shrink-0 flex items-end sm:items-center overflow-hidden bg-[#0b0f19]"
                   >
-                    Ver Productos
-                  </button>
+                    {/* Foto: los equipos quedan a la derecha (en celular se encuadra hacia ellos) */}
+                    <div
+                      key={activo ? `bg-on-${index}` : `bg-off-${index}`}
+                      className={`absolute inset-x-0 top-0 h-[52%] sm:h-auto sm:inset-0 bg-cover bg-[position:74%_60%] sm:bg-center ${activo ? 'flyer-kenburns' : ''}`}
+                      style={{ backgroundImage: `url(${slide.imagen_url})` }}
+                    />
+                    {/* Degradado navy de marca: escritorio desde la izquierda, celular desde abajo */}
+                    <div className="absolute inset-0 hidden sm:block bg-gradient-to-r from-[#0b0f19] via-[#0b0f19]/75 to-transparent" style={{ backgroundSize: '70% 100%', backgroundRepeat: 'no-repeat' }} />
+                    <div className="absolute inset-0 sm:hidden bg-gradient-to-t from-[#0b0f19] from-50% via-[#0b0f19]/60 via-60% to-transparent to-75%" />
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0f19] to-transparent" />
+                    {/* Toque navideño sutil: nieve muy suave */}
+                    <div className="absolute inset-0 flyer-snow" />
+
+                    <div key={activo ? `txt-on-${index}` : `txt-off-${index}`} className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-[50vh] pb-16 sm:py-28">
+                      <div className="max-w-xl text-white">
+                        <span className="flyer-rise inline-flex items-center gap-2 rounded-full border border-[var(--color-primario)]/60 bg-[var(--color-primario)]/15 backdrop-blur-sm px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wide text-white mb-3 sm:mb-6">
+                          <Snowflake className="w-4 h-4 text-[var(--color-primario)]" aria-hidden />
+                          {slide.etiqueta}
+                        </span>
+
+                        <h1 className="flyer-rise flyer-rise-1 text-[2rem] sm:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-balance [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]">
+                          {slide.titulo_carrusel}{' '}
+                          {slide.titulo_destacado && (
+                            <span className="text-[var(--color-primario)]">{slide.titulo_destacado}</span>
+                          )}
+                        </h1>
+
+                        <p className="flyer-rise flyer-rise-2 text-sm sm:text-lg lg:text-xl text-gray-300 mt-3 sm:mt-6 line-clamp-2 sm:line-clamp-none">
+                          {slide.subtitulo_carrusel}
+                        </p>
+
+                        {familias.length > 0 && (
+                          <div className="flyer-rise flyer-rise-3 hidden sm:flex flex-wrap gap-2 mt-5 sm:mt-7">
+                            {familias.map((f) => (
+                              <button
+                                key={f.id_seccion}
+                                onClick={() => router.push(`/combos/${f.id_seccion}`)}
+                                className="rounded-full border border-white/20 bg-white/5 backdrop-blur-sm px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium text-white/90 hover:border-[var(--color-primario)] hover:text-white transition cursor-pointer"
+                              >
+                                {f.titulo_seccion}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="flyer-rise flyer-rise-4 flex flex-col sm:flex-row gap-2.5 sm:gap-3 mt-5 sm:mt-8">
+                          <button
+                            onClick={() => router.push(familias[0] ? `/combos/${familias[0].id_seccion}` : '/combos/all')}
+                            className="bg-[var(--color-primario)] text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-[var(--color-hover)] transition-all duration-300 hover:scale-105 cursor-pointer"
+                          >
+                            Ver equipos
+                          </button>
+                          <a
+                            href={`https://wa.me/${numero_whatsapp}?text=${mensajeWsp}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg font-bold text-lg text-white border border-white/40 hover:bg-white hover:text-[#0b0f19] transition-all duration-300"
+                          >
+                            <MessageCircle className="w-5 h-5" /> Cotizar por WhatsApp
+                          </a>
+                        </div>
+
+                        {/* Línea de confianza + precio (discreta, sin sellos) */}
+                        <div className="flyer-rise flyer-rise-4 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 mt-4 sm:mt-6 text-xs sm:text-sm text-gray-400">
+                          <span className="inline-flex items-center gap-1.5"><Shield className="w-4 h-4 text-[var(--color-primario)]" />Garantía de fábrica</span>
+                          <span className="inline-flex items-center gap-1.5"><Truck className="w-4 h-4 text-[var(--color-primario)]" />Envíos a todo el Perú</span>
+                          {desde !== Infinity && (
+                            <span>Combos desde <strong className="text-white font-semibold">S/ {desde.toLocaleString('es-PE')}</strong></span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              }
+              // Diapositiva clásica (sin 'etiqueta')
+              return (
+                <div
+                  key={slide.evento_id}
+                  className="relative w-full min-h-[85vh] sm:min-h-screen flex-shrink-0 flex items-center justify-center overflow-hidden bg-cover bg-center py-20 sm:py-24"
+                  style={{
+                    backgroundImage: slide.imagen_url
+                      ? `url(${slide.imagen_url})`
+                      : slide.imagen_carrusel || 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
+                  }}
+                >
+                  <div className="absolute inset-0 bg-black/40"></div>
+                  <div className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(circle at 30% 20%, ${THEME_CONFIG.color_primario}, transparent 55%)` }}></div>
+                  <div className="relative z-10 text-center text-white px-4 max-w-4xl">
+                    <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 text-balance">{slide.titulo_carrusel}</h1>
+                    <p className="text-base sm:text-lg lg:text-2xl mb-6 sm:mb-8 text-gray-300">{slide.subtitulo_carrusel}</p>
+                    <button
+                      onClick={() => router.push('/combos/all')}
+                      className="bg-[var(--color-primario)] text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-[var(--color-hover)] transition-all duration-300 hover:scale-105 cursor-pointer"
+                    >
+                      Ver Productos
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
 
           {temporadas_carrusel.length > 1 && (

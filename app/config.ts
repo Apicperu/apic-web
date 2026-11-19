@@ -83,18 +83,73 @@ export const WEBSITE_CONFIG = {
   correo_contacto: 'info@apicperu.com',
 
   temporadas_carrusel: [
+    // 🎄 TEMPORADA NAVIDEÑA — slider tipo flyer (lo primero que se ve en la web).
+    // Cada diapositiva es un "flyer":
+    //   • etiqueta          → etiqueta pequeña con copo de nieve (p. ej. 'Temporada navideña 2026')
+    //   • titulo_carrusel   → titular grande en blanco
+    //   • titulo_destacado  → final del titular, en el color de la marca
+    //   • subtitulo_carrusel→ texto de apoyo
+    //   • familias          → 'id_seccion' de las familias que promociona: se usan
+    //                         para los botones de equipos y para calcular solo el
+    //                         texto "Combos desde S/ ..." (el precio más bajo entre ellas).
+    //   • imagen_url        → foto de fondo (en /public/slider/)
+    // Para volver a la portada de siempre, deja una sola diapositiva sin 'etiqueta'.
     {
       evento_id: 1,
-      nombre_evento: 'Presentación Corporativa APIC',
-      titulo_carrusel: 'Equipos Audiovisuales y para Eventos de Alto Impacto',
-      subtitulo_carrusel: 'Más de 10 años fabricando plataformas 360°, domos, cabinas fotográficas y estructuras para eventos — con garantía de fábrica y envíos a nivel nacional.',
+      nombre_evento: 'Navidad APIC — Plataformas 360',
+      etiqueta: 'Temporada navideña 2026',
+      titulo_carrusel: 'Esta Navidad, tu evento gira en',
+      titulo_destacado: '360°',
+      subtitulo_carrusel: 'Plataforma 360, Plataforma Infinito e Infinito Holograma: combos con aro de luz, luces LED y vinil personalizado con tu marca. Fabricación peruana para que tus fiestas se vuelvan virales.',
+      familias: ['plataforma-360', 'plataforma-infinito', 'plataforma-infinito-holograma'],
       imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
-      imagen_url: 'https://www.epgdlaw.com/wp-content/uploads/2015/10/89273783_l.jpg',
-      nombre_pack: 'Catálogo APIC',
-      descripcion_pack: 'Fabricante peruano de soluciones audiovisuales y equipos para eventos, con garantía de fábrica y envíos a nivel nacional.',
+      imagen_url: '/slider/apic-navidad-plataformas-360.jpg',
+      nombre_pack: 'Plataformas 360',
+      descripcion_pack: 'Plataforma 360, Plataforma Infinito e Infinito Holograma para fiestas de fin de año.',
       equipos_incluidos: [],
     },
-  ],
+    {
+      evento_id: 2,
+      nombre_evento: 'Navidad APIC — Cabinas fotográficas',
+      etiqueta: 'Fiestas de fin de año',
+      titulo_carrusel: 'Cabinas de fotos para tus',
+      titulo_destacado: 'fiestas navideñas',
+      subtitulo_carrusel: 'Foto Cabina, Glass Booth y Cabina Espejada: recuerdos instantáneos con la marca de tu evento que tus invitados se llevan a casa.',
+      familias: ['foto-cabina', 'glass-booth', 'cabina-espejada'],
+      imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
+      imagen_url: '/slider/apic-navidad-cabinas.jpg',
+      nombre_pack: 'Cabinas fotográficas',
+      descripcion_pack: 'Foto Cabina, Glass Booth y Cabina Espejada para fiestas navideñas y corporativas.',
+      equipos_incluidos: [],
+    },
+    {
+      evento_id: 3,
+      nombre_evento: 'Navidad APIC — Domos y túneles',
+      etiqueta: 'Navidad y Año Nuevo',
+      titulo_carrusel: 'Ilumina tus fiestas con',
+      titulo_destacado: 'luces LED',
+      subtitulo_carrusel: 'Domos geodésicos y Túnel Pixel con barras LED RGB programables que transforman cualquier espacio en una experiencia.',
+      familias: ['domos', 'tunel-pixel'],
+      imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
+      imagen_url: '/slider/apic-navidad-domos-tunel.jpg',
+      nombre_pack: 'Domos y túneles',
+      descripcion_pack: 'Domos geodésicos y Túnel Pixel para ambientación de eventos.',
+      equipos_incluidos: [],
+    },
+  ] as Array<{
+    evento_id: number
+    nombre_evento: string
+    etiqueta?: string
+    titulo_carrusel: string
+    titulo_destacado?: string
+    subtitulo_carrusel: string
+    familias?: string[]
+    imagen_carrusel: string
+    imagen_url: string
+    nombre_pack: string
+    descripcion_pack: string
+    equipos_incluidos: string[]
+  }>,
 
   // ============================================================
   // 🗂️ CATÁLOGO DE PRODUCTOS — GUÍA RÁPIDA PARA EDITAR SIN PROGRAMAR
