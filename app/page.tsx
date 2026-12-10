@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, MessageCircle, Mail, Phone, Menu, Shield, Truck, ShoppingCart, X, Snowflake } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Mail, Phone, Menu, Shield, Truck, ShoppingCart, X, Snowflake } from 'lucide-react'
 import { WEBSITE_CONFIG, THEME_CONFIG } from '@/app/config'
 import { useCart } from '@/app/hooks/useCart'
 import { extraerBadgeCombo, separarPrecio, obtenerPrecioNumerico, obtenerSpecsPreview, calcularDescuentoPorcentaje } from '@/app/lib/catalogCardHelpers'
@@ -365,16 +365,72 @@ export default function Page() {
         <section
           ref={heroRef}
           id="inicio"
-          className="relative w-full min-h-[85vh] sm:min-h-screen overflow-hidden scroll-mt-14"
+          className="relative w-full overflow-hidden scroll-mt-14 bg-[#0b0f19]"
           role="region"
           aria-label="Carrusel principal"
         >
           <div
-            className="flex w-full h-full min-h-[85vh] sm:min-h-screen transition-transform duration-700 ease-in-out"
+            className="flex w-full transition-transform duration-700 ease-in-out"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           >
             {temporadas_carrusel.map((slide, index) => {
               const activo = index === currentSlide
+              // 📣 Diapositiva PROMOCIONAL (estilo: 'promo' en config.ts)
+              if (slide.estilo === 'promo') {
+                const familiaPrincipal = slide.familias?.[0]
+                const irAlCatalogo = () => router.push(familiaPrincipal ? `/combos/${familiaPrincipal}` : '/combos/all')
+                const cx = slide.centro_x ?? 50
+                const Titulo = index === 0 ? 'h1' : 'h2'
+                return (
+                  <div
+                    key={slide.evento_id}
+                    className="relative w-full flex-shrink-0 overflow-hidden bg-[#0b0f19] min-h-[85vh] sm:min-h-0 sm:aspect-[1376/768] sm:max-h-screen"
+                  >
+                    {/* Caja con la proporción exacta de la foto: en escritorio el texto se mide en % de la foto (cqw) */}
+                    <div className="@container absolute inset-0 sm:bottom-auto sm:aspect-[1376/768]">
+                      <img
+                        key={activo ? `img-on-${index}` : `img-off-${index}`}
+                        src={slide.imagen_url}
+                        alt={slide.nombre_pack}
+                        className={`absolute inset-0 w-full h-full object-cover object-[var(--pos-movil)] sm:object-center ${activo ? 'flyer-kenburns' : ''}`}
+                        style={{ ['--pos-movil' as string]: slide.pos_movil || '50% 50%' }}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                      />
+                      {/* Sombra suave detrás del titular (escritorio) y degradado superior (celular) */}
+                      <div
+                        className="absolute inset-0 hidden sm:block pointer-events-none"
+                        style={{ background: `radial-gradient(ellipse 42% 30% at ${cx}% 13%, rgba(6,10,20,0.5), transparent 75%)` }}
+                      />
+                      <div className="absolute inset-x-0 top-0 h-3/5 sm:hidden pointer-events-none bg-gradient-to-b from-[#0b0f19]/90 via-[#0b0f19]/45 to-transparent" />
+
+                      <div
+                        key={activo ? `txt-on-${index}` : `txt-off-${index}`}
+                        className="absolute z-10 flex flex-col items-center text-center text-white font-[family-name:var(--font-montserrat)] inset-x-0 top-0 px-5 pt-10 sm:inset-x-auto sm:px-0 sm:pt-0 sm:top-[10.4%] sm:left-[var(--cx)] sm:-translate-x-1/2"
+                        style={{ ['--cx' as string]: `${cx}%` }}
+                      >
+                        {slide.kicker && (
+                          <p className="flyer-rise font-light uppercase text-[11px] tracking-[0.4em] sm:text-[1.6cqw] sm:tracking-[0.46em] text-[#ebf5fa] [text-shadow:0_2px_10px_rgba(0,0,0,0.5)] sm:whitespace-nowrap">
+                            {slide.kicker}
+                          </p>
+                        )}
+                        <Titulo className="flyer-rise flyer-rise-1 mt-3 sm:mt-[1.15cqw] font-black uppercase leading-[1.05] sm:leading-none text-[clamp(1.6rem,8vw,2.4rem)] sm:text-[4.5cqw] text-balance sm:whitespace-nowrap [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]">
+                          {slide.titulo_carrusel}{' '}
+                          {slide.titulo_destacado && (
+                            <span className="text-[#16c4e8] sm:text-[5.38cqw] sm:ml-[0.35cqw]">{slide.titulo_destacado}</span>
+                          )}
+                        </Titulo>
+                        <button
+                          onClick={irAlCatalogo}
+                          className="flyer-rise flyer-rise-2 mt-5 sm:mt-[1.9cqw] inline-flex items-center gap-2 sm:gap-[0.8cqw] rounded-full bg-[#16c4e8] text-[#0b0f19] font-bold uppercase text-[13px] tracking-[0.18em] px-6 h-11 sm:text-[1.24cqw] sm:px-[2.2cqw] sm:h-[3.35cqw] shadow-[0_6px_24px_rgba(0,0,0,0.45)] hover:bg-white hover:scale-105 transition-all duration-300 cursor-pointer"
+                        >
+                          Ver catálogo
+                          <ArrowRight className="w-4 h-4 sm:w-[1.3cqw] sm:h-[1.3cqw]" strokeWidth={2.6} aria-hidden />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )
+              }
               // 🎄 Diapositiva tipo FLYER (cuando tiene 'etiqueta' en config.ts)
               if (slide.etiqueta) {
                 const familias = (slide.familias || [])

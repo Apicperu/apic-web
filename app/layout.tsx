@@ -1,10 +1,15 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Montserrat } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/app/hooks/useCart'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const montserrat = Montserrat({
+  variable: '--font-montserrat',
+  subsets: ['latin'],
+  weight: ['300', '700', '900'],
+})
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
@@ -47,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} bg-background scroll-smooth`}>
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} bg-background scroll-smooth`}>
       <body className="font-sans antialiased bg-background text-foreground">
         <CartProvider>
           {children}

@@ -83,55 +83,64 @@ export const WEBSITE_CONFIG = {
   correo_contacto: 'info@apicperu.com',
 
   temporadas_carrusel: [
-    // 🎄 TEMPORADA NAVIDEÑA — slider tipo flyer (lo primero que se ve en la web).
-    // Cada diapositiva es un "flyer":
-    //   • etiqueta          → etiqueta pequeña con copo de nieve (p. ej. 'Temporada navideña 2026')
-    //   • titulo_carrusel   → titular grande en blanco
-    //   • titulo_destacado  → final del titular, en el color de la marca
-    //   • subtitulo_carrusel→ texto de apoyo
-    //   • familias          → 'id_seccion' de las familias que promociona: se usan
-    //                         para los botones de equipos y para calcular solo el
-    //                         texto "Combos desde S/ ..." (el precio más bajo entre ellas).
-    //   • imagen_url        → foto de fondo (en /public/slider/)
-    // Para volver a la portada de siempre, deja una sola diapositiva sin 'etiqueta'.
+    // 📣 SLIDER PROMOCIONAL (lo primero que se ve en la web).
+    // Diapositivas con estilo: 'promo' → foto a pantalla completa con el titular
+    // centrado arriba y el botón "VER CATÁLOGO":
+    //   • kicker            → línea pequeña y espaciada sobre el titular
+    //   • titulo_carrusel   → titular en blanco (Montserrat Black)
+    //   • titulo_destacado  → palabra final en cian
+    //   • familias          → 'id_seccion' de las familias; el botón lleva al catálogo de la primera
+    //   • centro_x          → posición horizontal del texto sobre la foto (en %, 50 = centro)
+    //   • pos_movil         → encuadre de la foto en celular (CSS object-position)
+    //   • imagen_url        → foto de fondo (en /public/slider/), sin texto
+    // Las diapositivas con 'etiqueta' (y sin estilo 'promo') usan el diseño tipo flyer.
     {
       evento_id: 1,
-      nombre_evento: 'Navidad APIC — Plataformas 360',
-      etiqueta: 'Temporada navideña 2026',
-      titulo_carrusel: 'Esta Navidad, tu evento gira en',
+      nombre_evento: 'Plataformas 360',
+      estilo: 'promo',
+      kicker: 'Impacta en tus eventos',
+      titulo_carrusel: 'Plataformas',
       titulo_destacado: '360°',
-      subtitulo_carrusel: 'Plataforma 360, Plataforma Infinito e Infinito Holograma: combos con aro de luz, luces LED y vinil personalizado con tu marca. Fabricación peruana para que tus fiestas se vuelvan virales.',
+      subtitulo_carrusel: 'Plataforma 360, Plataforma Infinito e Infinito Holograma con aro de luz RGB y vinil personalizado con tu marca.',
       familias: ['plataforma-360', 'plataforma-infinito', 'plataforma-infinito-holograma'],
+      centro_x: 34.2,
+      pos_movil: '78% 50%',
       imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
-      imagen_url: '/slider/apic-navidad-plataformas-360.jpg',
+      imagen_url: '/slider/apic-promo-plataformas-360.jpg',
       nombre_pack: 'Plataformas 360',
-      descripcion_pack: 'Plataforma 360, Plataforma Infinito e Infinito Holograma para fiestas de fin de año.',
+      descripcion_pack: 'Plataforma 360, Plataforma Infinito e Infinito Holograma.',
       equipos_incluidos: [],
     },
     {
       evento_id: 2,
-      nombre_evento: 'Navidad APIC — Cabinas fotográficas',
-      etiqueta: 'Fiestas de fin de año',
-      titulo_carrusel: 'Cabinas de fotos para tus',
-      titulo_destacado: 'fiestas navideñas',
-      subtitulo_carrusel: 'Foto Cabina, Glass Booth y Cabina Espejada: recuerdos instantáneos con la marca de tu evento que tus invitados se llevan a casa.',
+      nombre_evento: 'Cabinas de foto',
+      estilo: 'promo',
+      kicker: 'Impacta en tus eventos',
+      titulo_carrusel: 'Cabinas',
+      titulo_destacado: 'de foto',
+      subtitulo_carrusel: 'Foto Cabina, Glass Booth y Cabina Espejada: recuerdos instantáneos con la marca de tu evento.',
       familias: ['foto-cabina', 'glass-booth', 'cabina-espejada'],
+      centro_x: 50,
+      pos_movil: '38% 50%',
       imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
-      imagen_url: '/slider/apic-navidad-cabinas.jpg',
+      imagen_url: '/slider/apic-promo-cabinas.jpg',
       nombre_pack: 'Cabinas fotográficas',
-      descripcion_pack: 'Foto Cabina, Glass Booth y Cabina Espejada para fiestas navideñas y corporativas.',
+      descripcion_pack: 'Foto Cabina, Glass Booth y Cabina Espejada.',
       equipos_incluidos: [],
     },
     {
       evento_id: 3,
-      nombre_evento: 'Navidad APIC — Domos y túneles',
-      etiqueta: 'Navidad y Año Nuevo',
-      titulo_carrusel: 'Ilumina tus fiestas con',
-      titulo_destacado: 'luces LED',
-      subtitulo_carrusel: 'Domos geodésicos y Túnel Pixel con barras LED RGB programables que transforman cualquier espacio en una experiencia.',
+      nombre_evento: 'Domos y túneles LED',
+      estilo: 'promo',
+      kicker: 'Impacta en tus eventos',
+      titulo_carrusel: 'Domos y túneles',
+      titulo_destacado: 'LED',
+      subtitulo_carrusel: 'Domos geodésicos y Túnel Pixel con barras LED RGB programables.',
       familias: ['domos', 'tunel-pixel'],
+      centro_x: 50,
+      pos_movil: '33% 50%',
       imagen_carrusel: 'linear-gradient(135deg, #0b0f19 0%, #1f2937 100%)',
-      imagen_url: '/slider/apic-navidad-domos-tunel.jpg',
+      imagen_url: '/slider/apic-promo-domos-tunel.jpg',
       nombre_pack: 'Domos y túneles',
       descripcion_pack: 'Domos geodésicos y Túnel Pixel para ambientación de eventos.',
       equipos_incluidos: [],
@@ -139,6 +148,10 @@ export const WEBSITE_CONFIG = {
   ] as Array<{
     evento_id: number
     nombre_evento: string
+    estilo?: 'promo'
+    kicker?: string
+    centro_x?: number
+    pos_movil?: string
     etiqueta?: string
     titulo_carrusel: string
     titulo_destacado?: string
